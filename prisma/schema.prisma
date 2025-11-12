@@ -11,3 +11,19 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum Status {
+  Incomplete
+  Complete
+  InProgress
+}
+
+model Task {
+  id          String  @id @default(uuid())
+  title       String?
+  description String?
+  status      Status  @default(Incomplete)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
