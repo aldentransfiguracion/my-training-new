@@ -3,7 +3,7 @@ import { User } from '../prisma/client';
 /**
  * The list of all access permissions, granting access to pages and resources.
  */
-export const PERMISSIONS = [] as const;
+export const PERMISSIONS = ['manage-tasks', 'view-secret'] as const;
 
 /**
  * The list of all access roles.
@@ -17,14 +17,14 @@ export const ROLES = ['admin', 'user'] as const;
  * Maps each user role to an array of permissions granted to that role.
  */
 export const ROLE_PERMISSION_MAP: Record<Role, Permission[]> = {
-  admin: [],
-  user: [],
+  admin: ['view-secret'],
+  user: ['manage-tasks'],
 };
 
 /**
  * The role given to newly provisioned users.
  */
-export const DEFAULT_ROLE: Role | null = null;
+export const DEFAULT_ROLE: Role | null = 'user';
 
 /**
  * A map specifying to which route the user should
